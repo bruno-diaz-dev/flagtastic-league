@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
     const browser = await chromium.launch({headless:true,args:['--no-sandbox']});
     const page = await browser.newPage({viewport:{width:1546,height:1000}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    const stats = (points, category) => ({weeks:2, points, receptions:1, tackles:0, interceptions:1,
+    const stats = (points, category) => ({weeks:2, games:3, points, receptions:1, tackles:0, interceptions:1,
         sacks:0, passes_completed:1, passes_attempted:category==='u10'?2:1, completion_percentage:category==='u10'?50:100});
     const teams = ['u10','u12'].map((category,i)=>({team_id:i+1, team_name:'Equipo '+category,
         category, branch:'mixto', jersey_number:5, active:true, standing_position:1,
@@ -37,7 +37,7 @@ const assert = require('node:assert/strict');
         assert.equal(await select.inputValue(),'2');
         assert.match(await grid.textContent(),/Puntos18/);
         assert.match(await grid.textContent(),/Intercepciones1/);
-        assert.match(await grid.textContent(),/Jornadas con estadísticas2/);
+        assert.match(await grid.textContent(),/Partidos con estadísticas3/);
         await select.selectOption('1');
         assert.match(await grid.textContent(),/Puntos6/);
         assert.match(await grid.textContent(),/Intercepciones1/);

@@ -1911,3 +1911,10 @@ body { overflow-x: clip; }
     .content .player-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .content .player-stat-grid .stat-item:nth-child(-n + 5) strong { font-size: 36px; }
 }
+
+/* Game-by-game rows open the game; the opponent sits under the week. */
+.content a.player-weekly-row { color: var(--color-text); text-decoration: none; }
+.content a.player-weekly-row:hover { background: rgba(255, 255, 255, .03); }
+.player-weekly-week small { display: block; margin-top: 3px; overflow: hidden; color: var(--color-faint); font: 600 11px/1.2 var(--font-body); text-overflow: ellipsis; white-space: nowrap; }
+.player-weekly-row { grid-template-columns: 150px repeat(5, minmax(0, 1fr)) minmax(0, 1.2fr); }
+@media (max-width: 640px) { .player-weekly-row { grid-template-columns: 74px repeat(5, minmax(0, 1fr)) minmax(0, 1.3fr); } }

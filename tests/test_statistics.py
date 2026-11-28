@@ -171,6 +171,7 @@ def test_imports_a_complete_week_and_resolves_names_from_rosters():
 
     totals = client.get(f"/api/players/{bruno_id}/stats").json()
     assert totals["weeks"] == 1
+    assert totals["games"] == 1
     assert totals["points"] == 12
     assert totals["completion_percentage"] == 75.0
 

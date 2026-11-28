@@ -196,7 +196,7 @@ def _player_card(player_id, team_id=None):
             "jersey_number": (team or {}).get("jersey_number"),
             "team_line": team_line,
             "stats": stats,
-            "footer": f"{statistics.get('weeks', 0)} jornadas con estadísticas · FlagTastic Football League",
+            "footer": f"{statistics.get('games', statistics.get('weeks', 0))} partidos con estadísticas · FlagTastic Football League",
         },
         "team_id": (team or {}).get("team_id"),
         "version": "-".join(str(value) for value, _ in stats),

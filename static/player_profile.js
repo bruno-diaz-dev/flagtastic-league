@@ -20,7 +20,7 @@ const publicStatisticLabels = {
     passes_completed: "Pases completos",
     passes_attempted: "Pases lanzados",
     completion_percentage: "% de pases completos",
-    weeks: "Jornadas con estadísticas"
+    games: "Partidos con estadísticas"
 };
 
 const WEEKLY_COLUMNS = [
@@ -47,27 +47,33 @@ function renderPlayerCardTeam(team) {
     teamLine.textContent = `${displayName(team.team_name)} · ${division}${standing}`;
 }
 
-// Week by week for the same membership, each row with a bar for its points.
+// Game by game for the same membership, each row with a bar for its points.
+// Two games in one week (a rescheduled game) are two rows.
 function renderWeekly(team) {
     const container = document.querySelector("#public-player-weekly");
-    const weeks = team?.weekly || [];
-    if (!weeks.length) {
+    const games = team?.game_log || [];
+    if (!games.length) {
         container.innerHTML = typeof emptyStateMarkup === "function"
-            ? emptyStateMarkup({icon: "chart", heading: "h4", title: "Sin jornadas registradas", text: "Sus números aparecerán aquí cuando se publique la cédula de cada jornada."})
-            : `<div class="empty-state"><h4>Sin jornadas registradas</h4></div>`;
+            ? emptyStateMarkup({icon: "chart", heading: "h4", title: "Sin partidos registrados", text: "Sus números aparecerán aquí cuando se publique la cédula de cada partido."})
+            : `<div class="empty-state"><h4>Sin partidos registrados</h4></div>`;
         return;
     }
-    const best = Math.max(1, ...weeks.map((week) => week.points));
+    const best = Math.max(1, ...games.map((game) => game.points));
     container.innerHTML = `
         <div class="player-weekly-row player-weekly-head" aria-hidden="true">
-            <span>Jornada</span>${WEEKLY_COLUMNS.map(([, short]) => `<span>${short}</span>`).join("")}<span>Pases</span>
+            <span>Partido</span>${WEEKLY_COLUMNS.map(([, short]) => `<span>${short}</span>`).join("")}<span>Pases</span>
         </div>
-        ${weeks.map((week) => `
-        <div class="player-weekly-row" style="--share:${Math.round((week.points / best) * 100)}%">
-            <span class="player-weekly-week">J${week.week}</span>
-            ${WEEKLY_COLUMNS.map(([key, short, label]) => `<span class="player-weekly-cell${key === "points" ? " is-points" : ""}" data-label="${short}" aria-label="${label}: ${week[key]}">${week[key]}</span>`).join("")}
-            <span class="player-weekly-cell" data-label="Pases" aria-label="Pases completos de lanzados: ${week.passes_completed} de ${week.passes_attempted}">${week.passes_completed}/${week.passes_attempted}</span>
-        </div>`).join("")}`;
+        ${games.map((game) => {
+            const opponent = game.opponent_name ? `${game.is_home ? "vs" : "@"} ${displayName(game.opponent_name)}` : "";
+            const tag = game.game_id ? "a" : "div";
+            const link = game.game_id ? ` href="/games/${game.game_id}"` : "";
+            return `
+        <${tag} class="player-weekly-row"${link} style="--share:${Math.round((game.points / best) * 100)}%">
+            <span class="player-weekly-week">J${game.week}${opponent ? `<small>${escapeHtml(opponent)}</small>` : ""}</span>
+            ${WEEKLY_COLUMNS.map(([key, short, label]) => `<span class="player-weekly-cell${key === "points" ? " is-points" : ""}" data-label="${short}" aria-label="${label}: ${game[key]}">${game[key]}</span>`).join("")}
+            <span class="player-weekly-cell" data-label="Pases" aria-label="Pases completos de lanzados: ${game.passes_completed} de ${game.passes_attempted}">${game.passes_completed}/${game.passes_attempted}</span>
+        </${tag}>`;
+        }).join("")}`;
 }
 
 

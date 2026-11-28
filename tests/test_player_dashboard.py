@@ -108,8 +108,8 @@ def test_player_registers_joins_team_and_reads_dashboard():
     assert public_profile.json()["teams"][0]["team_name"] == "Tigres"
     assert "curp" not in public_profile.text.lower()
     assert "email" not in public_profile.text.lower()
-    # Each membership carries its week-by-week rows (none recorded yet).
-    assert public_profile.json()["teams"][0]["weekly"] == []
+    # Each membership carries its game-by-game rows (none recorded yet).
+    assert public_profile.json()["teams"][0]["game_log"] == []
     team_id = public_profile.json()["teams"][0]["team_id"]
     leaders = client.get(f"/api/teams/{team_id}/leaders")
     assert leaders.status_code == 200
@@ -204,7 +204,7 @@ def test_existing_player_can_update_public_aka():
     assert client.get("/api/me/dashboard").json()["player"]["aka"] == "Brucie"
 
 
-def test_profile_categories_do_not_mix_stats_or_count_games_as_extra_weeks():
+def test_profile_categories_do_not_mix_stats_and_count_every_game():
     teams = []
     for category in ('u10', 'u12'):
         teams.append(client.post('/api/teams', json={'name': f'Team {category}', 'branch': 'mixto', 'category': category}).json())
@@ -228,6 +228,8 @@ def test_profile_categories_do_not_mix_stats_or_count_games_as_extra_weeks():
         statistics = client.get(f'/api/players/{player_id}/stats{params}').json()
         assert statistics['interceptions'] == 1
         assert statistics['weeks'] == 2
+        # The U10 doubleheader is two games: each game counts.
+        assert statistics['games'] == (3 if team['category'] == 'u10' else 2)
         assert statistics['team_id'] == team['id']
         assert statistics['points'] == (6 if team['category'] == 'u10' else 18)
         assert statistics['completion_percentage'] == (50 if team['category'] == 'u10' else 100)
@@ -237,6 +239,7 @@ def test_profile_categories_do_not_mix_stats_or_count_games_as_extra_weeks():
             assert profile['selected_team_id'] == team['id']
             assert profile['statistics']['interceptions'] == 1
             assert profile['statistics']['weeks'] == 2
+            assert profile['statistics']['games'] == (3 if team['category'] == 'u10' else 2)
             assert len(profile['teams']) == 2
             assert all(scope['statistics']['interceptions'] == 1 for scope in profile['teams'])
         leaders = client.get(f"/api/statistics/leaderboards?branch=mixto&category={team['category']}").json()

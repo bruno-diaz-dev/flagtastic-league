@@ -64,7 +64,9 @@ The roster page (`/teams/{id}/roster`) is the team's full page. Under the band, 
 
 ## Player card
 
-The public profile (`/players/{id}`) reads as a season card: the photo with the jersey number, the team, division and place, the season totals with points first, and **Jornada por jornada**, one row per week with a bar for its points. The weeks come with each membership in `GET /api/players/{id}/profile` (`teams[].weekly`), and are never summed across teams.
+The public profile (`/players/{id}`) reads as a season card: the photo with the jersey number, the team, division and place, the season totals with points first, and **Partido por partido**: one row per game, with its week, opponent and a bar for its points. The games come with each membership in `GET /api/players/{id}/profile` (`teams[].game_log`) and are never summed across teams.
+
+For the league, every game counts as a "jornada": a team that plays twice in one week (a rescheduled game) has two. So player statistics include `games` (distinct games with statistics), which the web shows as "Partidos con estadísticas". `weeks` (distinct calendar weeks) stays in the API for the mobile app versions already published.
 
 ## Sharing
 
