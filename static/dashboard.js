@@ -14,7 +14,7 @@ const profileForm = document.querySelector("#profile-form");
 const profileMessage = document.querySelector("#profile-message");
 
 const statisticLabels = {
-    weeks: "Jornadas con estadísticas",
+    games: "Partidos con estadísticas",
     receptions: "Recepciones",
     points: "Puntos",
     tackles: "Tacleadas",

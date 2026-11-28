@@ -14,7 +14,7 @@ function renderScopedPlayerStatistics(profile, {select, container, context, labe
             return `<article class="stat-item"><span>${label}</span><strong>${value}</strong></article>`;
         }).join("");
         context.textContent = team
-            ? `${team.category.toUpperCase()} · ${divisionBranchLabel(team.branch, team.category)} · ${team.team_name}. Solo estadísticas de este equipo; las jornadas se cuentan una vez por semana.`
+            ? `${team.category.toUpperCase()} · ${divisionBranchLabel(team.branch, team.category)} · ${team.team_name}. Solo estadísticas de este equipo; cada partido cuenta por separado, también si se juegan dos en una jornada.`
             : "Sin equipo registrado. No hay estadísticas de temporada.";
         if (team && onSelect) onSelect(team.team_id);
     }

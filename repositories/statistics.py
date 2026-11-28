@@ -843,6 +843,9 @@ def get_player_statistics_by_team(player_id):
             teams.id AS team_id, teams.name AS team_name, teams.branch, teams.category,
             team_players.active,
             COUNT(DISTINCT stats.week)::INTEGER AS weeks,
+            -- Each game counts: a team that plays twice in one week (a
+            -- rescheduled game) has two games with statistics, not one.
+            COUNT(DISTINCT COALESCE(stats.game_id::TEXT, 'week-' || stats.week))::INTEGER AS games,
             COALESCE(SUM(stats.points), 0)::INTEGER AS points,
             COALESCE(SUM(stats.receptions), 0)::INTEGER AS receptions,
             COALESCE(SUM(stats.interceptions), 0)::INTEGER AS interceptions,
@@ -1135,12 +1138,17 @@ def get_leaderboards(branch, category, limit=5):
 TEAM_LEADER_METRICS = ("points", "receptions", "tackles", "interceptions", "sacks")
 
 
-def get_player_week_statistics(player_id):
-    """Return each membership's statistics week by week, never across teams."""
+def get_player_game_log(player_id):
+    """Return each membership's statistics game by game, never across teams.
+
+    Two games in the same week (a rescheduled game) are separate rows.
+    """
     connection = get_connection()
     rows = connection.execute(
         """
-        SELECT stats.team_id, stats.week,
+        SELECT stats.team_id, stats.week, stats.game_id,
+            CASE WHEN games.home_team_id = stats.team_id THEN away.name ELSE home.name END AS opponent_name,
+            (games.home_team_id = stats.team_id) AS is_home,
             SUM(stats.points)::INTEGER AS points,
             SUM(stats.receptions)::INTEGER AS receptions,
             SUM(stats.interceptions)::INTEGER AS interceptions,
@@ -1149,18 +1157,22 @@ def get_player_week_statistics(player_id):
             SUM(stats.passes_completed)::INTEGER AS passes_completed,
             SUM(stats.passes_attempted)::INTEGER AS passes_attempted
         FROM player_week_stats AS stats
+        LEFT JOIN games ON games.id = stats.game_id
+        LEFT JOIN teams AS home ON home.id = games.home_team_id
+        LEFT JOIN teams AS away ON away.id = games.away_team_id
         WHERE stats.player_id = %s
-        GROUP BY stats.team_id, stats.week
-        ORDER BY stats.team_id, stats.week
+        GROUP BY stats.team_id, stats.week, stats.game_id,
+                 games.home_team_id, home.name, away.name
+        ORDER BY stats.team_id, stats.week, stats.game_id NULLS FIRST
         """,
         (player_id,),
     ).fetchall()
     connection.close()
-    weeks = {}
+    log = {}
     for row in rows:
         result = dict(row)
-        weeks.setdefault(result.pop("team_id"), []).append(result)
-    return weeks
+        log.setdefault(result.pop("team_id"), []).append(result)
+    return log
 
 
 def get_team_leaders(team_id):
