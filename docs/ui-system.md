@@ -41,6 +41,18 @@ The games page language applies to every page:
 - **Últimos resultados:** the latest week played. Its featured score (the same pick as the games page) leads, followed by six more results.
 - **Líderes por división:** a branch and category picker (Varonil · Libre by default) with the top five of the table and the number one of each statistic.
 
+### Season finale
+
+When no league game is left to play and the finals of the last week are decided, the home band becomes the season's farewell (`static/season_finale.js`, `static/season_finale.css`). It ends by itself: once a new calendar has a scheduled game, the home page shows the next week again.
+
+- **Entrance:** the stadium's floodlights switch off one by one, "Se apagaron las luces." appears in the dark, then "No el fuego de la pasión." lights up in gold and embers rise from the field. It plays once per visit (session storage); returning to the home page opens the band already lit.
+- **The season in numbers:** teams, games played and points, which count up as they come into view, plus a live countdown to the new year.
+- **Every club:** two slow marquees with each club's name once.
+- **Champions:** the winner of each final of the last week. The open divisions (except their Silver bracket) lead in large cards with a laurel and a "Campeón" ribbon. Golden and Silver come from the bracket label.
+- **Holidays** (15 November to 6 January): snow, the "Feliz Navidad · Próspero …" tag and a football-shaped ornament. Outside those dates the band keeps the farewell without them, and the countdown cell counts champions.
+- **Phones:** fewer particles; animations pause when the band is off screen. With reduced motion everything appears at once and nothing moves.
+- **Copy:** the farewell text lives in `templates/home.html` (`#season-finale-hero`), so it can change each season without touching the script.
+
 ## Loading and empty states
 
 `static/page_ui.js` loads in the head, so page scripts can use its helpers right away:

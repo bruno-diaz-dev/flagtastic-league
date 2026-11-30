@@ -501,3 +501,13 @@ def test_app_can_be_installed_from_the_manifest():
     assert any(icon.get("purpose") == "maskable" for icon in body["icons"])
     for icon in body["icons"]:
         assert client.get(icon["src"]).status_code == 200
+
+
+def test_home_page_carries_the_season_finale():
+    page = client.get("/").text
+
+    assert 'id="season-finale-hero"' in page
+    assert 'id="season-finale"' in page
+    assert "Se apagaron las luces." in page
+    assert "/static/season_finale.js" in page
+    assert "/static/season_finale.css" in page

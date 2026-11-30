@@ -180,8 +180,14 @@ async function loadHomeGames() {
         const playedWeeks = games.filter((game) => game.status === "completed").map((game) => game.week);
         const latestWeek = playedWeeks.length ? Math.max(...playedWeeks) : null;
         const weekGames = nextWeek == null ? [] : games.filter((game) => game.week === nextWeek);
-        renderHomeHero(nextWeek, weekGames, latestWeek);
-        renderHomeNext(nextWeek, weekGames);
+        // Once the finals are decided and nothing is left to play, the band
+        // becomes the season finale (season_finale.js) instead of the next week.
+        const finale = typeof renderSeasonFinale === "function" && renderSeasonFinale(games);
+        document.querySelector("#home-next-section")?.toggleAttribute("hidden", finale);
+        if (!finale) {
+            renderHomeHero(nextWeek, weekGames, latestWeek);
+            renderHomeNext(nextWeek, weekGames);
+        }
         renderHomeResults(latestWeek, games);
     } catch (error) {
         const failure = homeEmpty({

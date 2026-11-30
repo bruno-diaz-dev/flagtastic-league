@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
+<link rel="stylesheet" href="/static/season_finale.css?v=20261130-1">
 <section class="league-page home-page">
     <header id="home-hero" class="section-header home-hero">
         <div class="home-hero-copy">
@@ -15,7 +16,74 @@
         </div>
     </header>
 
-    <section class="home-section" aria-labelledby="home-next-title">
+
+    <!-- Season finale (static/season_finale.js): replaces the band once the
+         season's finals are decided and nothing is left to play. Edit the
+         farewell copy here for each season. -->
+    <template id="season-finale-hero">
+        <div class="finale-tower finale-tower-left" aria-hidden="true"><div class="finale-bank" data-finale-bank></div><div class="finale-beam"></div></div>
+        <div class="finale-tower finale-tower-right" aria-hidden="true"><div class="finale-bank" data-finale-bank></div><div class="finale-beam"></div></div>
+        <div class="finale-field" data-finale-field aria-hidden="true"></div>
+        <div class="finale-particles" data-finale-particles aria-hidden="true"></div>
+        <div class="finale-copy-block">
+            <div class="finale-tags finale-reveal">
+                <span class="hero-tag hero-tag-gold" data-finale-text="Temporada {year} · Finalizada"></span>
+                <span class="hero-tag" data-finale-holidays data-finale-text="Feliz Navidad · Próspero {next}"></span>
+            </div>
+            <h2 id="home-hero-title" class="finale-title"><span class="finale-line-dark">Se apagaron las luces.</span> <span class="finale-line-fire">No el fuego de la pasión.</span></h2>
+            <p class="finale-lead finale-reveal finale-reveal-2">Cada snap, cada flag y cada touchdown nos trajo hasta aquí. <strong>Gracias a todos los integrantes de esta Flagtástica familia.</strong></p>
+            <p class="finale-recharge finale-reveal finale-reveal-3"><span>Descansa,</span><i aria-hidden="true"></i><span>celebra</span><i aria-hidden="true"></i><b>y recarga pilas.</b></p>
+            <p class="finale-see-you finale-reveal finale-reveal-4">Nos vemos el próximo año para seguir celebrando grandes jugadas.</p>
+        </div>
+        <a class="finale-scroll-cue finale-reveal finale-reveal-5" href="#finale-champions">Campeones<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    </template>
+
+    <div id="season-finale" class="season-finale" hidden>
+        <section class="finale-numbers" aria-label="La temporada en números">
+            <div><strong data-finale-teams>0</strong><span>Equipos</span></div>
+            <div><strong data-finale-games>0</strong><span>Partidos</span></div>
+            <div><strong data-finale-points>0</strong><span>Puntos</span></div>
+            <div class="finale-countdown" data-finale-countdown><div class="finale-clock" data-finale-clock></div><span>Para el <span data-finale-next-year></span></span></div>
+        </section>
+
+        <section class="finale-thanks" aria-labelledby="finale-thanks-title">
+            <span class="finale-kicker">Gracias, familia</span>
+            <h3 id="finale-thanks-title"><span data-finale-teams-heading></span> equipos. Una sola liga.</h3>
+            <p>Cada club de esta lista jugó, entrenó y alentó esta temporada, en todas sus categorías.</p>
+            <div class="finale-marquee" data-finale-marquee></div>
+        </section>
+
+        <section id="finale-champions" class="finale-champions" aria-labelledby="finale-champions-title">
+            <header class="finale-heading">
+                <span class="finale-kicker">Salón de campeones</span>
+                <h3 id="finale-champions-title">Campeones <span data-finale-year></span></h3>
+                <p data-finale-finals></p>
+            </header>
+            <div class="finale-featured" data-finale-featured></div>
+            <div class="finale-grid" data-finale-champions></div>
+        </section>
+
+        <section class="finale-closing" aria-label="Despedida de la temporada">
+            <svg class="finale-ornament" data-finale-holidays viewBox="0 0 150 230" aria-hidden="true">
+                <defs>
+                    <linearGradient id="finale-ball" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#f4c542"/><stop offset=".72" stop-color="#a87912"/><stop offset="1" stop-color="#f4c542"/></linearGradient>
+                    <radialGradient id="finale-shine" cx=".35" cy=".3" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                </defs>
+                <line x1="75" y1="0" x2="75" y2="74" stroke="#f4c542" stroke-width="1.6"/>
+                <path d="M75 70c-12-10-26-8-26 0s14 10 26 0Zm0 0c12-10 26-8 26 0s-14 10-26 0Z" fill="#f97316"/>
+                <rect x="64" y="74" width="22" height="14" rx="3" fill="#8a6414"/>
+                <ellipse cx="75" cy="154" rx="46" ry="68" fill="url(#finale-ball)"/>
+                <ellipse cx="75" cy="154" rx="46" ry="68" fill="url(#finale-shine)"/>
+                <path d="M75 106v96M66 124h18M66 138h18M66 152h18M66 166h18M66 180h18" stroke="#fff8e1" stroke-width="3" stroke-linecap="round"/>
+                <path d="M35 112c10 6 18 6 24 2M115 112c-10 6-18 6-24 2M35 196c10-6 18-6 24-2M115 196c-10-6-18-6-24-2" stroke="#fff8e1" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
+            </svg>
+            <h3 data-finale-holidays>Feliz Navidad y <b>próspero <span data-finale-next-year></span>.</b></h3>
+            <h3 data-finale-off-season>Nos vemos en <b>el emparrillado.</b></h3>
+            <p><span data-finale-holidays>Nos vemos en el emparrillado<span class="finale-separator" aria-hidden="true">·</span></span>FlagTastic Football League</p>
+        </section>
+    </div>
+
+    <section id="home-next-section" class="home-section" aria-labelledby="home-next-title">
         <header class="home-section-heading">
             <h3 id="home-next-title">Próxima jornada</h3>
             <a id="home-next-link" class="home-section-link" href="/games">Ver calendario</a>
@@ -72,5 +140,6 @@
 </section>
 <script src="/static/api.js?v=20261126-2"></script>
 <script src="/static/weekly_featured.js?v=20261019-1"></script>
-<script src="/static/home.js?v=20261128-2"></script>
+<script src="/static/season_finale.js?v=20261130-1"></script>
+<script src="/static/home.js?v=20261130-1"></script>
 {% endblock %}
