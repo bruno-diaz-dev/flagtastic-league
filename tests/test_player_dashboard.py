@@ -108,6 +108,8 @@ def test_player_registers_joins_team_and_reads_dashboard():
     assert public_profile.json()["teams"][0]["team_name"] == "Tigres"
     assert "curp" not in public_profile.text.lower()
     assert "email" not in public_profile.text.lower()
+    # Ages are private on the public profile.
+    assert "age" not in public_profile.json()["player"]
     # Each membership carries its game-by-game rows (none recorded yet).
     assert public_profile.json()["teams"][0]["game_log"] == []
     team_id = public_profile.json()["teams"][0]["team_id"]

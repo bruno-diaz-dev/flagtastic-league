@@ -85,9 +85,10 @@ function profileInitials(name) {
 function renderPublicProfile(profile) {
     const shownName = profile.player.aka || displayName(profile.player.name);
     document.querySelector("#public-player-name").textContent = shownName;
-    document.querySelector("#public-player-identity").textContent = profile.player.aka
-        ? `${profile.player.name} · ${profile.player.age} años`
-        : `${profile.player.age} años`;
+    // The public profile never carries the age; an alias shows the legal name.
+    const identity = document.querySelector("#public-player-identity");
+    identity.textContent = profile.player.aka ? displayName(profile.player.name) : "";
+    identity.hidden = !profile.player.aka;
 
     const photo = document.querySelector("#public-player-photo");
     const placeholder = document.querySelector("#public-player-photo-placeholder");
