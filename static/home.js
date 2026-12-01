@@ -211,7 +211,7 @@ function homeLeaderCard(leader, [metric, title, statistic]) {
         : escapeHtml(homeInitials(leader.player_name));
     return `
         <a class="home-leader" href="/players/${leader.player_id}?team_id=${leader.team_id}" data-metric="${metric}">
-            <span class="home-leader-photo" aria-hidden="true">${photo}</span>
+            <span class="home-leader-avatar" aria-hidden="true"><span class="home-leader-photo">${photo}</span>${typeof statIconMarkup === "function" ? `<span class="home-leader-badge">${statIconMarkup(metric)}</span>` : ""}</span>
             <span class="home-leader-copy">
                 <small>${escapeHtml(title)}</small>
                 <strong>${escapeHtml(shown)}</strong>
