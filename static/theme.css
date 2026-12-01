@@ -1918,3 +1918,38 @@ body { overflow-x: clip; }
 .player-weekly-week small { display: block; margin-top: 3px; overflow: hidden; color: var(--color-faint); font: 600 11px/1.2 var(--font-body); text-overflow: ellipsis; white-space: nowrap; }
 .player-weekly-row { grid-template-columns: 150px repeat(5, minmax(0, 1fr)) minmax(0, 1.2fr); }
 @media (max-width: 640px) { .player-weekly-row { grid-template-columns: 74px repeat(5, minmax(0, 1fr)) minmax(0, 1.3fr); } }
+
+/* ---------- Statistic category icons (statIconMarkup in page_ui.js) ---------- */
+
+.stat-icon { display: block; width: 100%; height: 100%; }
+.leaderboard-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.leaderboard-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    align-self: start;
+    padding: 9px;
+    border: 1px solid rgba(244, 197, 66, .38);
+    border-radius: 13px;
+    background: linear-gradient(145deg, rgba(244, 197, 66, .2), rgba(244, 197, 66, .05));
+    color: var(--color-gold);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.home-leader-avatar { position: relative; width: 48px; height: 48px; }
+.home-leader-badge {
+    position: absolute;
+    right: -5px;
+    bottom: -4px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    background: var(--color-gold);
+    color: var(--color-navy-dark);
+}
+.stat-item-label { display: flex; align-items: center; gap: 7px; }
+.stat-item-label .stat-icon { flex: none; width: 16px; height: 16px; color: var(--color-gold); }

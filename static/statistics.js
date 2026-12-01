@@ -90,8 +90,11 @@ function renderLeaderboards(leaderboards) {
             return `
                 <section class="leaderboard-panel">
                     <header class="leaderboard-heading">
-                        <h3>${definition.title}</h3>
-                        <p class="leaderboard-statistic">${definition.statistic}</p>
+                        ${typeof statIconMarkup === "function" ? `<span class="leaderboard-icon">${statIconMarkup(metric)}</span>` : ""}
+                        <div>
+                            <h3>${definition.title}</h3>
+                            <p class="leaderboard-statistic">${definition.statistic}</p>
+                        </div>
                     </header>
                     <table class="leaderboard-table">
                         <colgroup><col class="leaderboard-rank-column"><col><col class="leaderboard-total-column"></colgroup>

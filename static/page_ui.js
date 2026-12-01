@@ -10,6 +10,7 @@
 // 3. setPageHero() fills a page band's tags and stats (see games.js).
 // 4-5. skeletonMarkup() and emptyStateMarkup() (below).
 // 6. [data-share] buttons (below).
+// 7. statIconMarkup() (below).
 
 function segmentedLabel(option) {
     if (option.dataset.short) return option.dataset.short;
@@ -171,6 +172,31 @@ async function sharePage(button) {
         label.textContent = "Copia el enlace de la barra";
     }
     setTimeout(() => { label.textContent = original; }, 2200);
+}
+
+// 7. statIconMarkup() draws the icon of a statistic category, the same on
+//    the leaderboards, the home and team leader cards and the stat tiles:
+//    a scope for El Francotirador, a steel glove for Manos de Acero, the
+//    goalposts for Máquina de Puntos, bricks for El Muro, an eagle for
+//    Cazador Aéreo and claw marks for Cazador de QBs.
+const STAT_ICON_PATHS = {
+    passer_rating: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.8v5M12 17.2v5M1.8 12h5M17.2 12h5"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/>',
+    receptions: '<path d="M6.8 17.8c-2-1.4-3.2-3.6-3.4-6.2l-.3-3.4a1.5 1.5 0 0 1 3-.3l.4 2.8V5.3a1.5 1.5 0 0 1 3 0V10V3.9a1.5 1.5 0 0 1 3 0V10V4.9a1.5 1.5 0 0 1 3 0V11V7.6a1.5 1.5 0 0 1 3 0v5.6c0 2.2-.8 3.7-2.2 4.6"/><rect x="6" y="17.8" width="11.6" height="4" rx="1"/><circle cx="9" cy="19.8" r=".6" fill="currentColor" stroke="none"/><circle cx="14.6" cy="19.8" r=".6" fill="currentColor" stroke="none"/>',
+    points: '<path d="M12 21.5V13M5.5 13h13M5.5 13V3M18.5 13V3M8.5 21.5h7"/><ellipse cx="12" cy="7.3" rx="2.9" ry="1.8" transform="rotate(-35 12 7.3)"/>',
+    tackles: '<rect x="2.8" y="4.5" width="18.4" height="15" rx="1.4"/><path d="M2.8 9.5h18.4M2.8 14.5h18.4M9 4.5v5M15 4.5v5M6 9.5v5M12 9.5v5M18 9.5v5M9 14.5v5M15 14.5v5"/>',
+    interceptions: '<path d="M12 10.5 1.8 5.8l2.6 4.4-1.2.5 3.3 2.6-.8.6 3.9 1.1L12 18.5l2.4-3.5 3.9-1.1-.8-.6 3.3-2.6-1.2-.5 2.6-4.4Z"/><circle cx="12" cy="7.6" r="1.7"/>',
+    sacks: '<g fill="currentColor" stroke="none"><path d="M9.3 2Q13.8 10.6 5.2 22Q10.4 11 9.3 2Z"/><path d="M14.6 1.6Q19.1 10.4 10.4 22.4Q15.7 10.8 14.6 1.6Z"/><path d="M19.9 2Q24.4 10.6 15.8 22Q21 11 19.9 2Z"/></g>',
+    passes: '<ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-35 12 12)"/><path d="m9 15 6-6M11 11l2 2M9.5 12.5l2 2M12.5 9.5l2 2"/>',
+    games: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+};
+STAT_ICON_PATHS.completion_percentage = STAT_ICON_PATHS.passer_rating;
+STAT_ICON_PATHS.passes_completed = STAT_ICON_PATHS.passes;
+STAT_ICON_PATHS.passes_attempted = STAT_ICON_PATHS.passes;
+
+function statIconMarkup(metric, className = "stat-icon") {
+    const path = STAT_ICON_PATHS[metric];
+    if (!path) return "";
+    return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
 }
 
 document.addEventListener("click", (event) => {
