@@ -1189,7 +1189,11 @@ def get_team_leaders(team_id):
             SUM(stats.receptions)::INTEGER AS receptions,
             SUM(stats.interceptions)::INTEGER AS interceptions,
             SUM(stats.sacks)::INTEGER AS sacks,
-            SUM(stats.tackles)::INTEGER AS tackles
+            SUM(stats.tackles)::INTEGER AS tackles,
+            SUM(stats.passes_completed)::INTEGER AS passes_completed,
+            SUM(stats.passes_attempted)::INTEGER AS passes_attempted,
+            SUM(stats.passing_points)::INTEGER AS passing_points,
+            SUM(stats.passes_intercepted)::INTEGER AS passes_intercepted
         FROM player_week_stats AS stats
         JOIN players ON players.id = stats.player_id
         JOIN team_players ON team_players.team_id = stats.team_id
@@ -1201,18 +1205,32 @@ def get_team_leaders(team_id):
         (team_id,),
     ).fetchall()
     connection.close()
+    def leader(row, value):
+        return {"player_id": row["player_id"], "player_name": row["player_name"],
+                "player_aka": row["player_aka"],
+                "profile_photo_url": row["profile_photo_url"],
+                "team_id": row["team_id"], "jersey_number": row["jersey_number"],
+                "value": value}
+
     leaders = {}
     for metric in TEAM_LEADER_METRICS:
         ranked = _rank_leaders(
             (row for row in rows if row[metric] > 0),
             lambda row, metric=metric: _leader_score(row, metric), 1,
         )
-        leaders[metric] = [
-            {"player_id": row["player_id"], "player_name": row["player_name"],
-             "player_aka": row["player_aka"],
-             "profile_photo_url": row["profile_photo_url"],
-             "team_id": row["team_id"], "jersey_number": row["jersey_number"],
-             "value": row[metric]}
-            for row in ranked
-        ]
+        leaders[metric] = [leader(row, row[metric]) for row in ranked]
+    # Quarterback index, with the league's minimum of attempts. A team whose
+    # passers all fall short still shows its starter: the one with the most
+    # attempts, so a backup's two perfect throws never outrank him.
+    passers = [row for row in rows if row["passes_attempted"] > 0]
+    qualified = [row for row in passers if row["passes_attempted"] >= MINIMUM_PASS_ATTEMPTS]
+    pool = qualified or _rank_leaders(
+        passers, lambda row: (row["passes_attempted"], row["passes_completed"]), 1)
+    ranked = _rank_leaders(pool, lambda row: _leader_score(row, "passer_rating"), 1)
+    leaders["passer_rating"] = [
+        {**leader(row, round(float(_passer_rating(row)), 1)),
+         "passes_completed": row["passes_completed"],
+         "passes_attempted": row["passes_attempted"]}
+        for row in ranked
+    ]
     return leaders

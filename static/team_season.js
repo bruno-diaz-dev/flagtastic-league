@@ -8,6 +8,7 @@ const teamSchedule = document.querySelector("#team-schedule");
 const teamLeaders = document.querySelector("#team-leaders");
 
 const TEAM_LEADER_DEFINITIONS = [
+    ["passer_rating", "El Francotirador", "Índice QB"],
     ["points", "Máquina de Puntos", "Puntos"],
     ["receptions", "Manos de Acero", "Recepciones"],
     ["tackles", "El Muro", "Tacleadas"],
