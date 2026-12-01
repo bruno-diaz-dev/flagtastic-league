@@ -524,6 +524,28 @@ def test_leaderboards_limit_results_and_apply_passing_threshold():
     assert "profile_photo_url" in leaders["completion_percentage"][0]
 
 
+def test_team_leaders_include_the_quarterback():
+    tigres = create_team("Tigres")
+    starter = create_player(tigres, "Starter", "TEST00000000000001", 1)
+    create_player(tigres, "Backup", "TEST00000000000002", 2)
+    # Nobody reaches 50 attempts: the starter (most attempts) still leads,
+    # ahead of a backup with two perfect throws.
+    assert upload_week(1, [
+        ["varonil", "libre", "Tigres", 1, 0, 0, 0, 0, 0, 12, 30],
+        ["varonil", "libre", "Tigres", 2, 0, 0, 0, 0, 0, 2, 2],
+    ]).status_code == 200
+    leader = client.get(f"/api/teams/{tigres}/leaders").json()["passer_rating"]
+    assert [row["player_id"] for row in leader] == [starter]
+    assert leader[0]["passes_attempted"] == 30
+    assert 0 <= leader[0]["value"] <= 100
+
+    # Once he qualifies, the league's index and minimum decide.
+    assert upload_week(2, [["varonil", "libre", "Tigres", 1, 0, 0, 0, 0, 0, 15, 25]]).status_code == 200
+    leader = client.get(f"/api/teams/{tigres}/leaders").json()["passer_rating"]
+    league = client.get("/api/statistics/leaderboards?branch=varonil&category=libre").json()["passer_rating"]
+    assert leader[0]["player_id"] == starter == league[0]["player_id"]
+    assert leader[0]["value"] == league[0]["value"]
+
 def test_youth_leaderboards_combine_legacy_branches():
     connection = get_connection()
     legacy_team = connection.execute(

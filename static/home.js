@@ -17,6 +17,7 @@ const homeLeaders = document.querySelector("#home-leaders");
 const HOME_NEXT_LIMIT = 6;
 const HOME_RESULTS_LIMIT = 6;
 const HOME_LEADER_METRICS = [
+    ["passer_rating", "El Francotirador", "Índice QB"],
     ["points", "Máquina de Puntos", "Puntos"],
     ["receptions", "Manos de Acero", "Recepciones"],
     ["tackles", "El Muro", "Tacleadas"],
