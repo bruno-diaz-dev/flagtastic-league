@@ -88,6 +88,14 @@ The roster page (`/teams/{id}/roster`) is the team's full page. Under the band, 
 - **Calendario y resultados:** every game of the team, from its side: "vs" at home, "@" away, then the result (G or P with the score), the kickoff and field, or "Pospuesto".
 - **Líderes del equipo:** the team's number one in points, receptions, tackles, interceptions and sacks, from `GET /api/teams/{id}/leaders`.
 
+## Ages are private
+
+Player ages never appear publicly:
+- the public roster (`GET /api/teams/{id}`, `GET /api/teams/{id}/players`) and the public player profile (`GET /api/players/{id}/profile`) leave them out;
+- the pages do not show them, and the roster band has no average age.
+
+Only league administrators and the team's own representatives receive them on the roster. The management endpoints and each player's own dashboard keep them.
+
 ## Player card
 
 The public profile (`/players/{id}`) reads as a season card: the photo with the jersey number, the team, division and place, the season totals with points first, and **Partido por partido**: one row per game, with its week, opponent and a bar for its points. The games come with each membership in `GET /api/players/{id}/profile` (`teams[].game_log`) and are never summed across teams.

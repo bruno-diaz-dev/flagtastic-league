@@ -284,5 +284,8 @@ def remove_roster_player(
 
 @router.get("")
 def list_players(team_id: int):
-    """Return the public roster for a team."""
-    return get_players_by_team(team_id)
+    """Return the public roster for a team, without ages (they are private)."""
+    return [
+        {key: value for key, value in player.items() if key != "age"}
+        for player in get_players_by_team(team_id)
+    ]

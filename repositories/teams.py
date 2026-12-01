@@ -213,12 +213,18 @@ def get_team_roster_detail(team_id, user_id=None, is_admin=False):
     connection.close()
 
     closed = roster_is_closed()
+    # Ages are private: only league administrators and the team's own
+    # representatives see them. Visitors and other teams never receive them.
+    show_ages = is_admin or represents_team
     return {
         **_public_team(team_row),
         "can_manage": is_admin or (represents_team and not closed),
         "roster_closed": closed,
         "roster_closes_at": ROSTER_CLOSES_AT.isoformat(),
-        "players": [dict(player) for player in players]
+        "players": [
+            dict(player) if show_ages else {key: value for key, value in dict(player).items() if key != "age"}
+            for player in players
+        ]
     }
 
 

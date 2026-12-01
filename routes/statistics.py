@@ -219,6 +219,8 @@ def public_player_profile(player_id: int, team_id: int | None = Query(default=No
     profile = get_player_dashboard(player_id, team_id=team_id)
     if profile is None:
         raise HTTPException(status_code=404, detail="Jugador no encontrado")
+    # Ages are private; the player's own dashboard still shows theirs.
+    profile["player"].pop("age", None)
     # Game-by-game rows for each membership, for the profile's season card.
     log = get_player_game_log(player_id)
     for team in profile.get("teams", []):

@@ -45,13 +45,11 @@ function renderRoster(team) {
     rosterTitle.textContent = displayName(team.name);
     rosterSubtitle.textContent = `Plantilla · ${division}`;
     if (typeof setPageHero === "function") {
-        const ages = team.players.map((player) => player.age).filter((age) => Number.isFinite(age));
         const staffCount = [team.head_coach, team.coach, team.manager].filter(Boolean).length;
         setPageHero({
             tags: [{label: division, tone: "gold"}, ...(team.roster_closed ? [{label: "Roster cerrado"}] : [])],
             stats: [
                 [team.players.length, "Jugadores"],
-                ...(ages.length ? [[Math.round(ages.reduce((total, age) => total + age, 0) / ages.length), "Edad promedio"]] : []),
                 [staffCount, "Cuerpo técnico"],
             ],
         });
@@ -87,8 +85,9 @@ function renderRoster(team) {
         // A chosen alias is shown as written; legal names get display casing.
         const shownName = player.aka || displayName(player.name);
         const identity = player.aka
-            ? `${escapeHtml(displayName(player.name))} · ${player.age} años`
-            : `${player.age} años`;
+            ? [escapeHtml(displayName(player.name)), ...(Number.isFinite(player.age) ? [`${player.age} años`] : [])].join(" · ")
+            // Ages only reach the team's representatives and administrators.
+            : (Number.isFinite(player.age) ? `${player.age} años` : "");
         return `
             <article class="roster-player">
                 ${playerPhoto(player)}

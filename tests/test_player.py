@@ -544,7 +544,10 @@ def test_import_roster_derives_completed_age_from_curp_without_age_column():
 
     assert response.status_code == 201
     roster = client.get(f"/api/teams/{team_id}/players").json()
-    assert roster[0]["age"] == calendar_age_from_curp("DIBB961215HASXXX00")
+    # The public roster hides ages; the team's managers still see them.
+    assert "age" not in roster[0]
+    managed = client.get(f"/api/teams/{team_id}/players/{roster[0]['id']}/management").json()
+    assert managed["age"] == calendar_age_from_curp("DIBB961215HASXXX00")
 
 
 def test_team_manager_can_edit_and_deactivate_roster_player():
