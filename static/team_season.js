@@ -8,6 +8,7 @@ const teamSchedule = document.querySelector("#team-schedule");
 const teamLeaders = document.querySelector("#team-leaders");
 
 const TEAM_LEADER_DEFINITIONS = [
+    ["passer_rating", "El Francotirador", "Índice QB"],
     ["points", "Máquina de Puntos", "Puntos"],
     ["receptions", "Manos de Acero", "Recepciones"],
     ["tackles", "El Muro", "Tacleadas"],
@@ -77,7 +78,7 @@ function seasonLeaderCard(leader, [metric, title, statistic]) {
         : escapeHtml(seasonInitials(leader.player_name));
     return `
         <a class="home-leader" href="/players/${leader.player_id}?team_id=${leader.team_id}" data-metric="${metric}">
-            <span class="home-leader-photo" aria-hidden="true">${photo}</span>
+            <span class="home-leader-avatar" aria-hidden="true"><span class="home-leader-photo">${photo}</span>${typeof statIconMarkup === "function" ? `<span class="home-leader-badge">${statIconMarkup(metric)}</span>` : ""}</span>
             <span class="home-leader-copy">
                 <small>${escapeHtml(title)}</small>
                 <strong>${escapeHtml(shown)}</strong>

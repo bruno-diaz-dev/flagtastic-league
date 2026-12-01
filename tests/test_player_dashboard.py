@@ -115,7 +115,7 @@ def test_player_registers_joins_team_and_reads_dashboard():
     team_id = public_profile.json()["teams"][0]["team_id"]
     leaders = client.get(f"/api/teams/{team_id}/leaders")
     assert leaders.status_code == 200
-    assert leaders.json() == {"points": [], "receptions": [], "tackles": [], "interceptions": [], "sacks": []}
+    assert leaders.json() == {"points": [], "receptions": [], "tackles": [], "interceptions": [], "sacks": [], "passer_rating": []}
 
 
 def test_player_claims_representative_created_roster_identity():

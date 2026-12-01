@@ -11,7 +11,8 @@ function renderScopedPlayerStatistics(profile, {select, container, context, labe
         const statistics = team ? team.statistics : profile.statistics;
         container.innerHTML = Object.entries(labels).map(([key, label]) => {
             const value = statistics?.[key] ?? "-";
-            return `<article class="stat-item"><span>${label}</span><strong>${value}</strong></article>`;
+            const icon = typeof statIconMarkup === "function" ? statIconMarkup(key) : "";
+            return `<article class="stat-item"><span class="stat-item-label">${icon}${label}</span><strong>${value}</strong></article>`;
         }).join("");
         context.textContent = team
             ? `${team.category.toUpperCase()} · ${divisionBranchLabel(team.branch, team.category)} · ${team.team_name}. Solo estadísticas de este equipo; cada partido cuenta por separado, también si se juegan dos en una jornada.`

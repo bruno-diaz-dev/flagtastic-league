@@ -62,6 +62,20 @@ When no league game is left to play and the finals of the last week are decided,
 
 Page scripts check that a helper exists before using it, because the isolated browser and script tests load them without `page_ui.js`.
 
+## Statistic icons
+
+Each statistic category has one icon, drawn by `statIconMarkup(metric)` in `static/page_ui.js`. The leaderboards, the home and team leader cards and the player stat tiles all use it:
+
+- **El Francotirador** (`passer_rating`, also `completion_percentage`): a scope reticle.
+- **Manos de Acero** (`receptions`): a steel glove.
+- **Máquina de Puntos** (`points`): goalposts.
+- **El Muro** (`tackles`): a brick wall.
+- **Cazador Aéreo** (`interceptions`): an eagle.
+- **Cazador de QBs** (`sacks`): claw marks.
+- Passes use the ball and games use the calendar.
+
+Leaderboard headings show the icon in a gold tile, and leader cards show it as a badge on the photo. A new statistic needs its icon added here before it ships.
+
 ## Installable app
 
 `/manifest.webmanifest` makes the site installable from the browser ("Agregar a pantalla de inicio"). It opens standalone on `/` with the league navy and the logo icons in `static/assets` (192, 512 and a maskable 512). iOS uses `apple-touch-icon.png`. There is no service worker, so nothing is cached offline and every visit gets current scores.
