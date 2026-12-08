@@ -86,7 +86,7 @@ The roster page (`/teams/{id}/roster`) is the team's full page. Under the band, 
 
 - **Season strip:** place in the table, record, points for and against, difference, and the last five results in order (the latest on the right).
 - **Calendario y resultados:** every game of the team, from its side: "vs" at home, "@" away, then the result (G or P with the score), the kickoff and field, or "Pospuesto".
-- **Líderes del equipo:** the team's number one in points, receptions, tackles, interceptions and sacks, from `GET /api/teams/{id}/leaders`.
+- **Líderes del equipo:** the team's number one in the quarterback index, points, receptions, tackles, interceptions and sacks, from `GET /api/teams/{id}/leaders`. The quarterback needs the league's 50-attempt minimum; when no passer on the team reaches it, the one with the most attempts leads.
 
 ## Ages are private
 
